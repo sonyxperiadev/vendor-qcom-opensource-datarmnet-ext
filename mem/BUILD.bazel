@@ -1,5 +1,6 @@
 load(":define_mem.bzl", "define_mem")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//build:somc.bzl", "SOMC_VARIANTS")
 
 define_mem("pineapple", "consolidate")
 define_mem("pineapple", "perf")
@@ -15,6 +16,9 @@ define_mem("monaco", "perf")
 
 define_mem("tuna", "consolidate")
 define_mem("tuna", "perf")
+
+# Sony platforms (//build:somc.bzl)
+[define_mem(t, v) for (t, v) in SOMC_VARIANTS]
 
 package(
 	default_visibility = [

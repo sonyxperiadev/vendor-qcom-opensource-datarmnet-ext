@@ -1,5 +1,9 @@
 load(":define_perf.bzl", "define_perf")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
+# Public: in the ext_modules of the Sony kernels (msm-kernel/somc).
+package(default_visibility = ["//visibility:public"])
 
 define_perf("pineapple", "consolidate")
 define_perf("pineapple", "perf")
@@ -12,3 +16,6 @@ define_perf("parrot", "perf")
 
 define_perf("tuna", "consolidate")
 define_perf("tuna", "perf")
+
+# Sony platforms (//build:somc.bzl)
+[define_perf(t, v) for (t, v) in SOMC_VARIANTS]

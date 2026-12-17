@@ -1,5 +1,9 @@
 load(":define_perf_tether.bzl", "define_perf_tether")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
+# Public: in the ext_modules of the Sony kernels (msm-kernel/somc).
+package(default_visibility = ["//visibility:public"])
 
 define_perf_tether("pineapple", "consolidate")
 define_perf_tether("pineapple", "perf")
@@ -12,3 +16,6 @@ define_perf_tether("parrot", "perf")
 
 define_perf_tether("tuna", "consolidate")
 define_perf_tether("tuna", "perf")
+
+# Sony platforms (//build:somc.bzl)
+[define_perf_tether(t, v) for (t, v) in SOMC_VARIANTS]

@@ -1,5 +1,9 @@
 load(":define_offload.bzl", "define_offload")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
+# Public: in the ext_modules of the Sony kernels (msm-kernel/somc).
+package(default_visibility = ["//visibility:public"])
 
 define_offload("pineapple", "consolidate")
 define_offload("pineapple", "perf")
@@ -12,3 +16,6 @@ define_offload("parrot", "perf")
 
 define_offload("tuna", "consolidate")
 define_offload("tuna", "perf")
+
+# Sony platforms (//build:somc.bzl)
+[define_offload(t, v) for (t, v) in SOMC_VARIANTS]

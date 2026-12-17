@@ -1,5 +1,9 @@
 load(":define_aps.bzl", "define_aps")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
+# Public: in the ext_modules of the Sony kernels (msm-kernel/somc).
+package(default_visibility = ["//visibility:public"])
 
 define_aps("pineapple", "consolidate")
 define_aps("pineapple", "perf")
@@ -12,3 +16,6 @@ define_aps("parrot", "perf")
 
 define_aps("tuna", "consolidate")
 define_aps("tuna", "perf")
+
+# Sony platforms (//build:somc.bzl)
+[define_aps(t, v) for (t, v) in SOMC_VARIANTS]

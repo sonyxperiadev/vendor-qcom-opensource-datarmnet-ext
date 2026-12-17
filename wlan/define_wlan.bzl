@@ -1,5 +1,6 @@
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build:somc.bzl", "KERNEL")
 
 def define_wlan(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
@@ -20,11 +21,11 @@ def define_wlan(target, variant):
             "rmnet_wlan_stats.c",
             "rmnet_wlan_stats.h",
         ],
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "{}:{}".format(KERNEL, kernel_build_variant),
         deps = [
-            "//msm-kernel:all_headers",
-            "//vendor/qcom/opensource/datarmnet:{}_rmnet_core".format(kernel_build_variant),
-            "//vendor/qcom/opensource/datarmnet:rmnet_core_headers",
+            KERNEL + ":all_headers",
+            "//modules/datarmnet:{}_rmnet_core".format(kernel_build_variant),
+            "//modules/datarmnet:rmnet_core_headers",
         ],
         copts = ["-Wno-misleading-indentation"],
     )

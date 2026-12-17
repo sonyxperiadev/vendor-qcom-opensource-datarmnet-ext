@@ -1,5 +1,9 @@
 load(":define_sch.bzl", "define_sch")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
+# Public: in the ext_modules of the Sony kernels (msm-kernel/somc).
+package(default_visibility = ["//visibility:public"])
 
 define_sch("pineapple", "consolidate")
 define_sch("pineapple", "perf")
@@ -12,3 +16,6 @@ define_sch("parrot", "perf")
 
 define_sch("tuna", "consolidate")
 define_sch("tuna", "perf")
+
+# Sony platforms (//build:somc.bzl)
+[define_sch(t, v) for (t, v) in SOMC_VARIANTS]

@@ -1,4 +1,8 @@
 load(":define_shs.bzl", "define_shs")
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
+# Public: in the ext_modules of the Sony kernels (msm-kernel/somc).
+package(default_visibility = ["//visibility:public"])
 
 define_shs("pineapple", "consolidate")
 define_shs("pineapple", "perf")
@@ -11,3 +15,6 @@ define_shs("parrot", "perf")
 
 define_shs("tuna", "consolidate")
 define_shs("tuna", "perf")
+
+# Sony platforms (//build:somc.bzl)
+[define_shs(t, v) for (t, v) in SOMC_VARIANTS]

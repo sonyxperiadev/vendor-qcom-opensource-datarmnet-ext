@@ -1,5 +1,6 @@
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build:somc.bzl", "KERNEL")
 
 def define_mem(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
@@ -17,9 +18,9 @@ def define_mem(target, variant):
             "rmnet_mem_pool.c",
             "rmnet_mem_priv.h",
         ],
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "{}:{}".format(KERNEL, kernel_build_variant),
         deps = [
-            "//msm-kernel:all_headers",
+            KERNEL + ":all_headers",
         ],
         copts = ["-Wno-misleading-indentation"],
     )

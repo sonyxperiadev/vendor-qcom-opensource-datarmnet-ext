@@ -1,0 +1,24 @@
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
+# All drivers of each Sony platform (//build:somc.bzl), for the ext_modules of
+# the Sony kernels (msm-kernel/somc).
+[
+    filegroup(
+        name = "{}_{}_datarmnet-ext".format(t, v),
+        srcs = [
+            "//modules/datarmnet-ext/{}:{}_{}_{}".format(d, t, v, m)
+            for (d, m) in [
+                ("aps", "aps"),
+                ("mem", "rmnet_mem"),
+                ("offload", "offload"),
+                ("perf", "perf"),
+                ("perf_tether", "perf_tether"),
+                ("sch", "sch"),
+                ("shs", "shs"),
+                ("wlan", "wlan"),
+            ]
+        ],
+        visibility = ["//visibility:public"],
+    )
+    for (t, v) in SOMC_VARIANTS
+]
